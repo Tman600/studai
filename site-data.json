@@ -1,5 +1,5 @@
 {
-  "eyebrow": "Currently building 3 products",
+  "eyebrow": "Currently building 4 products",
   "wordmark": "STUD AI",
   "caption": "The AI development studio",
   "ctaTitle": "Got something worth building?",
@@ -37,6 +37,16 @@
         "meta": "",
         "image": "/images/dialup.svg",
         "longDesc": "DialUp reimagines the modern browser without the bloat and cloud dependency. Inspired by the feel of the 80s and early internet, DialUp strips away unnecessary background processes, forced features, and constant updates to give control back to the user.\n\nThe goal is simple: make the browser feel like it belongs to you. Users can customize nearly every aspect of their experience, while features like adjustable internet speeds let users intentionally slow down their browsing and create a more mindful relationship with the internet.",
+        "downloadUrl": ""
+      },
+      {
+        "slug": "pocketbrew",
+        "name": "PocketBrew",
+        "desc": "A shop for free, community-made games and apps for the Nintendo 3DS",
+        "meta": "",
+        "image": "/images/pocketbrew.svg",
+        "video": "/videos/pocketbrew.mp4",
+        "longDesc": "PocketBrew is a shop for free, community-made games and apps for the Nintendo 3DS. Players can browse 136 titles and download them on a 3DS that's set up for homebrew. Other people can apply to host their own servers and share games they made or have permission to distribute.",
         "downloadUrl": ""
       }
     ],

@@ -51,11 +51,30 @@ async function loadProject(){
 
   document.getElementById('projectLongDesc').textContent = project.longDesc || project.desc || '';
 
+  renderVideo(project);
   renderChangelog(project.changelog);
   renderUpcoming(project.upcoming);
   renderDownloadButton(project);
 
   document.getElementById('projectContent').style.display = 'block';
+}
+
+function renderVideo(project){
+  const section = document.getElementById('videoSection');
+  const video = document.getElementById('projectVideo');
+  const src = (project.video || '').trim();
+
+  if(!src){
+    section.style.display = 'none';
+    video.removeAttribute('src');
+    video.load();
+    return;
+  }
+
+  // same as artwork: a leading slash would skip the /studai/ sub-path
+  video.src = window.STUD.asset(src);
+  video.setAttribute('aria-label', project.name + ' video');
+  section.style.display = 'flex';
 }
 
 function renderChangelog(changelog){

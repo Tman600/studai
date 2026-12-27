@@ -81,6 +81,23 @@
   display:block;
 }
 
+/* a project video sits in the same ruled plate as the artwork */
+.project-video-frame{
+  width:100%;
+  aspect-ratio: 16 / 9;
+  max-height:62vh;
+  border:1px solid var(--line);
+  background:var(--panel);
+  overflow:hidden;
+}
+.project-video-frame video{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+  background:var(--black);
+}
+
 .project-body{
   border-top:1px solid var(--line);
   padding-top:32px;
