@@ -32,6 +32,9 @@ async function loadProject(){
   }
 
   document.title = project.name + ' — STUD AI';
+  setMetaDescription(project.desc
+    ? project.name + ' — ' + project.desc
+    : project.name + ' — a STUD AI project.');
 
   const statusChip = document.getElementById('statusChip');
   statusChip.className = 'status-chip ' + project.status;
@@ -59,6 +62,16 @@ async function loadProject(){
   document.getElementById('projectContent').style.display = 'block';
 }
 
+function setMetaDescription(text){
+  let meta = document.querySelector('meta[name="description"]');
+  if(!meta){
+    meta = document.createElement('meta');
+    meta.setAttribute('name', 'description');
+    document.head.appendChild(meta);
+  }
+  meta.setAttribute('content', text);
+}
+
 function renderVideo(project){
   const section = document.getElementById('videoSection');
   const video = document.getElementById('projectVideo');
@@ -67,12 +80,19 @@ function renderVideo(project){
   if(!src){
     section.style.display = 'none';
     video.removeAttribute('src');
+    video.removeAttribute('poster');
     video.load();
     return;
   }
 
   // same as artwork: a leading slash would skip the /studai/ sub-path
   video.src = window.STUD.asset(src);
+  const poster = (project.videoPoster || '').trim();
+  if(poster){
+    video.poster = window.STUD.asset(poster);
+  } else {
+    video.removeAttribute('poster');
+  }
   video.setAttribute('aria-label', project.name + ' video');
   section.style.display = 'flex';
 }

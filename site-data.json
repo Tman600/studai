@@ -10,10 +10,10 @@
       {
         "slug": "pod-01",
         "name": "Pod 01",
-        "desc": "Your Personal Ai Table Butler",
+        "desc": "Your Personal AI Table Butler",
         "meta": "",
         "image": "/images/pod-01.svg",
-        "longDesc": "Pod 01 is a small, AI driven pod built from the ground up with versatillity in mind. Pod 01 features a status ring and a claw capable of grabbing many items ie: Butter, Water bottles, Coffee and keys. Details are subject to change as development continues",
+        "longDesc": "Pod 01 is a small, AI driven pod built from the ground up with versatility in mind. Pod 01 features a status ring and a claw capable of grabbing many items ie: Butter, Water bottles, Coffee and keys. Details are subject to change as development continues",
         "downloadUrl": ""
       },
       {
@@ -46,6 +46,7 @@
         "meta": "",
         "image": "/images/pocketbrew.svg",
         "video": "/videos/pocketbrew.mp4",
+        "videoPoster": "/images/pocketbrew-poster.jpg",
         "longDesc": "PocketBrew is a shop for free, community-made games and apps for the Nintendo 3DS. Players can browse 136 titles and download them on a 3DS that's set up for homebrew. Other people can apply to host their own servers and share games they made or have permission to distribute.",
         "downloadUrl": ""
       }
@@ -113,7 +114,7 @@
         "meta": "v1.0",
         "slug": "newsy",
         "image": "",
-        "longDesc": "Do you miss waking up every morning and getting the daily paper in your mailbox—or maybe you just don’t like walking outside?\n\nWell, look no further than **Newsy**.\n\nNewsy is an app that prints your news, your way. Simply open the app, pick your sources, and you’re done! Your personalized newspaper will be sent straight to your printer.\n\nWith multiple formats to choose from and upcoming themes, the customization possibilities are endless.\n.",
+        "longDesc": "Do you miss waking up every morning and getting the daily paper in your mailbox—or maybe you just don’t like walking outside?\n\nWell, look no further than Newsy.\n\nNewsy is an app that prints your news, your way. Simply open the app, pick your sources, and you’re done! Your personalized newspaper will be sent straight to your printer.\n\nWith multiple formats to choose from and upcoming themes, the customization possibilities are endless.",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=17v5Z2xEHjfn3Qkrj-DFhyO5Imauolywl",
         "changelog": [],
         "upcoming": []

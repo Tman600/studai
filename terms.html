@@ -7,6 +7,7 @@
      swaps it for the sub-path the site is served from -->
 <base href="/studai/">
 <title>Terms of Service — STUD AI</title>
+<meta name="description" content="Terms of Service for the STUD AI website, covering use of the site, downloads, and liability.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="legal.css">
@@ -29,7 +30,7 @@
 
   <span class="section-label">Legal</span>
   <h1 class="legal-title">Terms of Service</h1>
-  <p class="legal-updated">Last updated: <span id="lastUpdated"></span></p>
+  <p class="legal-updated">Last updated: August 27, 2026</p>
 
   <div class="legal-body">
     <p>These terms cover your use of this website. By visiting, you agree to them. If you don't agree, the only real remedy is to stop using the site — there's no account to cancel or service to opt out of.</p>
@@ -66,8 +67,6 @@
 </footer>
 
 <script>
-  document.getElementById('lastUpdated').textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-
   fetch('site-data.json').then(r => r.json()).then(data => {
     if(data.ctaEmail){
       const el = document.getElementById('contactEmail');

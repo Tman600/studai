@@ -74,6 +74,24 @@ function render(data){
 
   renderFeatured(data.buildLog);
   renderCapabilities(data.capabilities);
+  // a hash jump that happened before this render landed on a short page;
+  // the lists now have their real height, so go to the target again
+  scrollToCurrentHash();
 }
+
+function scrollToCurrentHash(){
+  const raw = window.location.hash;
+  if(!raw || raw === '#') return;
+  let id = raw.slice(1);
+  try{ id = decodeURIComponent(id); }catch(e){}
+  const target = document.getElementById(id);
+  if(target) target.scrollIntoView();
+}
+
+window.addEventListener('hashchange', scrollToCurrentHash);
+if(document.fonts && document.fonts.ready){
+  document.fonts.ready.then(scrollToCurrentHash);
+}
+window.addEventListener('load', scrollToCurrentHash);
 
 loadSite();
