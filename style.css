@@ -380,6 +380,16 @@ footer{
   font-family:'Archivo Black', sans-serif;
   color:var(--gray); font-size:0.85rem;
 }
-.footer-links{ display:flex; gap:20px; }
+.footer-links{ display:flex; flex-wrap:wrap; gap:10px 20px; }
 .footer-links a{ color:var(--dim); transition:color 0.15s ease; }
 .footer-links a:hover{ color:var(--white); }
+.footer-support{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.footer-support svg{
+  width:12px;
+  height:12px;
+  flex-shrink:0;
+}
