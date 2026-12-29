@@ -31,13 +31,14 @@ body{
   overflow-x:hidden;
 }
 
-/* the moving contour map behind every page (bg.js). It sits under the page,
+/* the topographic relief behind every page (bg.js). It sits under the page,
    never takes a click, and the plates and the bar stay opaque over it. */
 .contours{
   position:fixed; inset:0;
   width:100%; height:100%;
   z-index:-1;
   pointer-events:none;
+  display:block;
 }
 
 a{ color:inherit; text-decoration:none; }
@@ -55,13 +56,23 @@ button{ font-family:inherit; cursor:pointer; }
   html{ scroll-behavior:auto; }
   *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important;
      transition-duration:0.01ms !important; }
+  [data-motion], [data-motion-now]{ opacity:1 !important; transform:none !important; }
 }
+
+/* Set by the head script only when motion is allowed. Content stays visible
+   when that script never runs. motion.js removes the class once it has taken
+   over, or immediately when it cannot animate. */
+html.motion-pending [data-motion],
+html.motion-pending [data-motion-now]{ opacity:0; }
 
 /* ---------- BAR ----------
    A plain fixed rule across the top, not a floating pill. */
 .nav-wrap{
   position:fixed; top:0; left:0; right:0; z-index:100;
-  background:var(--black);
+  /* A fully opaque fixed bar makes Chromium clip the background canvas
+     short of the bottom edge by the bar's height. 0.99 stays visually solid
+     and lets the map paint through to the bottom. */
+  background:rgba(10, 10, 10, 0.99);
   border-bottom:1px solid var(--line);
 }
 nav{
@@ -253,6 +264,7 @@ section{
   padding:4px 8px;
   border:1px solid var(--line);
   color:var(--gray);
+  background:var(--black);
   white-space:nowrap;
 }
 .tag.building{ border-color:var(--accent); color:var(--accent); }

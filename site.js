@@ -17,6 +17,7 @@ function renderCapabilities(caps){
   (caps || []).forEach((cap, idx) => {
     const card = document.createElement('div');
     card.className = 'cap-card';
+    card.setAttribute('data-motion', '');
     card.innerHTML = `
       <span class="cap-index">${letters[idx] || (idx+1)}</span>
       <h3 class="cap-title">${escapeHtml(cap.title)}</h3>
@@ -37,6 +38,7 @@ function renderCards(containerId, items, status){
     const plate = item.image
       ? `<img src="${escapeHtml(window.STUD.asset(item.image))}" alt="" loading="lazy">`
       : `<span class="plate-name">${escapeHtml(item.name)}</span>`;
+    card.setAttribute('data-motion', '');
     card.innerHTML = `
       <span class="featured-plate">${plate}</span>
       <span class="featured-name">${escapeHtml(item.name)}</span>
@@ -74,6 +76,9 @@ function render(data){
 
   renderFeatured(data.buildLog);
   renderCapabilities(data.capabilities);
+  if(window.STUD && typeof window.STUD.reveal === 'function'){
+    window.STUD.reveal(document);
+  }
   // a hash jump that happened before this render landed on a short page;
   // the lists now have their real height, so go to the target again
   scrollToCurrentHash();

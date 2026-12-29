@@ -11,6 +11,22 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="legal.css">
+<script>
+(function(){
+  try{
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.documentElement.classList.add('motion-pending');
+    setTimeout(function(){
+      if(document.documentElement.getAttribute('data-motion-armed') === '1') return;
+      document.documentElement.classList.remove('motion-pending');
+      document.querySelectorAll('[data-motion], [data-motion-now]').forEach(function(node){
+        node.style.opacity = '';
+        node.style.transform = '';
+      });
+    }, 1800);
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 
@@ -29,10 +45,10 @@
   <a href="./" class="back-link">← Back home</a>
 
   <span class="section-label">Legal</span>
-  <h1 class="legal-title">Privacy Policy</h1>
-  <p class="legal-updated">Last updated: August 27, 2026</p>
+  <h1 class="legal-title" data-motion-now>Privacy Policy</h1>
+  <p class="legal-updated" data-motion-now>Last updated: August 27, 2026</p>
 
-  <div class="legal-body">
+  <div class="legal-body" data-motion>
     <p>The short version: this site doesn't collect personal data. No forms, no accounts, no analytics, no cookies. Here's the longer version.</p>
 
     <h2>What this site collects</h2>
@@ -76,7 +92,9 @@
     }
   }).catch(() => {});
 </script>
-<script src="bg.js"></script>
+<script src="vendor/anime.umd.min.js"></script>
+<script src="motion.js"></script>
+<script type="module" src="bg.js"></script>
 <script src="notice.js"></script>
 </body>
 </html>

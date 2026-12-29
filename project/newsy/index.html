@@ -11,6 +11,22 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="project.css">
+<script>
+(function(){
+  try{
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.documentElement.classList.add('motion-pending');
+    setTimeout(function(){
+      if(document.documentElement.getAttribute('data-motion-armed') === '1') return;
+      document.documentElement.classList.remove('motion-pending');
+      document.querySelectorAll('[data-motion], [data-motion-now]').forEach(function(node){
+        node.style.opacity = '';
+        node.style.transform = '';
+      });
+    }, 1800);
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 
@@ -50,32 +66,32 @@
         <span class="project-meta-tag" id="metaTag"></span>
       </div>
 
-      <h1 class="project-title" id="projectName"></h1>
-      <p class="project-tagline" id="projectDesc"></p>
+      <h1 class="project-title" id="projectName" data-motion-now></h1>
+      <p class="project-tagline" id="projectDesc" data-motion-now></p>
 
-      <div class="project-body">
+      <div class="project-body" data-motion>
         <span class="section-label">About</span>
         <p class="project-long-desc" id="projectLongDesc"></p>
       </div>
 
-      <div class="project-body" id="videoSection" style="display:none;">
+      <div class="project-body" id="videoSection" data-motion style="display:none;">
         <span class="section-label">Watch</span>
         <div class="project-video-frame">
           <video id="projectVideo" controls playsinline preload="metadata"></video>
         </div>
       </div>
 
-      <div class="project-body" id="changelogSection" style="display:none;">
+      <div class="project-body" id="changelogSection" data-motion style="display:none;">
         <span class="section-label">Changelog</span>
         <div class="changelog-list" id="changelogList"></div>
       </div>
 
-      <div class="project-body" id="upcomingSection" style="display:none;">
+      <div class="project-body" id="upcomingSection" data-motion style="display:none;">
         <span class="section-label">Upcoming</span>
         <div class="upcoming-list" id="upcomingList"></div>
       </div>
 
-      <div class="project-body">
+      <div class="project-body" data-motion>
         <span class="section-label">Download</span>
         <div class="download-row">
           <a href="#" id="downloadBtn" class="download-btn"><span id="downloadBtnText"></span></a>
@@ -96,9 +112,11 @@
   </div>
 </footer>
 
+<script src="vendor/anime.umd.min.js"></script>
+<script src="motion.js"></script>
 <script src="tags.js"></script>
 <script src="project.js"></script>
-<script src="bg.js"></script>
+<script type="module" src="bg.js"></script>
 <script src="notice.js"></script>
 </body>
 </html>

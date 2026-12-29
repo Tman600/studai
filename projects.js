@@ -24,6 +24,7 @@ function renderGroup(containerId, items, status, startIndex){
   items.forEach((item, idx) => {
     const row = document.createElement('a');
     row.className = 'feature';
+    row.setAttribute('data-motion', '');
     row.href = item.slug ? `project/${item.slug}` : '#';
 
     // a project with no artwork gets its name set on the plate instead of an
@@ -62,6 +63,7 @@ function renderBench(items, startIndex){
   items.forEach((item, idx) => {
     const card = document.createElement('a');
     card.className = 'bench-card';
+    card.setAttribute('data-motion', '');
     card.href = item.slug ? `project/${item.slug}` : '#';
 
     const plate = item.image
@@ -97,6 +99,9 @@ function render(data){
 
   renderGroup('shippedList', shipped, 'shipped', 1);
   renderBench(building, shipped.length + 1);
+  if(window.STUD && typeof window.STUD.reveal === 'function'){
+    window.STUD.reveal(document);
+  }
 }
 
 loadProjects();

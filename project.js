@@ -60,6 +60,9 @@ async function loadProject(){
   renderDownloadButton(project);
 
   document.getElementById('projectContent').style.display = 'block';
+  if(window.STUD && typeof window.STUD.reveal === 'function'){
+    window.STUD.reveal(document.getElementById('projectContent'));
+  }
 }
 
 function setMetaDescription(text){

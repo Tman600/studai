@@ -10,6 +10,22 @@
 <meta name="description" content="STUD AI is a small development studio. What it has shipped, what it is building, and how to start a build with it.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script>
+(function(){
+  try{
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.documentElement.classList.add('motion-pending');
+    setTimeout(function(){
+      if(document.documentElement.getAttribute('data-motion-armed') === '1') return;
+      document.documentElement.classList.remove('motion-pending');
+      document.querySelectorAll('[data-motion], [data-motion-now]').forEach(function(node){
+        node.style.opacity = '';
+        node.style.transform = '';
+      });
+    }, 1800);
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 
@@ -25,12 +41,12 @@
 </div>
 
 <header class="hero">
-  <div class="hero-eyebrow">
+  <div class="hero-eyebrow" data-motion-now>
     <span class="pulse-dot"></span>
     <span id="eyebrowText"></span>
   </div>
-  <h1 class="wordmark" id="wordmarkText"></h1>
-  <div class="caption-row">
+  <h1 class="wordmark" id="wordmarkText" data-motion-now></h1>
+  <div class="caption-row" data-motion-now>
     <span class="caption-rule"></span>
     <p class="caption" id="captionText"></p>
     <a href="#featured" class="caption-link">Recent work ↓</a>
@@ -38,7 +54,7 @@
 </header>
 
 <section id="featured">
-  <div class="section-head">
+  <div class="section-head" data-motion>
     <span class="section-label">01 — Featured</span>
     <h2 class="section-title">Recent work</h2>
   </div>
@@ -51,7 +67,7 @@
 </section>
 
 <section class="follow-on" id="in-progress">
-  <div class="section-head">
+  <div class="section-head" data-motion>
     <span class="section-label"><span class="status-chip building"></span> 02 — In progress</span>
     <h2 class="section-title">On the bench</h2>
   </div>
@@ -60,7 +76,7 @@
 </section>
 
 <section id="capabilities">
-  <div class="section-head">
+  <div class="section-head" data-motion>
     <span class="section-label">03 — Capabilities</span>
     <h2 class="section-title">How we build</h2>
   </div>
@@ -69,11 +85,11 @@
 </section>
 
 <section class="cta-section" id="contact">
-  <div class="section-head" style="border-bottom:none; margin-bottom:40px;">
+  <div class="section-head" data-motion style="border-bottom:none; margin-bottom:40px;">
     <span class="section-label">04 — Start a build</span>
   </div>
-  <h2 class="cta-title" id="ctaTitleText"></h2>
-  <a href="#" class="cta-btn" id="ctaBtn"></a>
+  <h2 class="cta-title" id="ctaTitleText" data-motion></h2>
+  <a href="#" class="cta-btn" id="ctaBtn" data-motion></a>
 </section>
 
 <footer>
@@ -86,9 +102,11 @@
   </div>
 </footer>
 
+<script src="vendor/anime.umd.min.js"></script>
+<script src="motion.js"></script>
 <script src="tags.js"></script>
 <script src="site.js"></script>
-<script src="bg.js"></script>
+<script type="module" src="bg.js"></script>
 <script src="notice.js"></script>
 </body>
 </html>

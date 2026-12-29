@@ -11,6 +11,22 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="projects.css">
+<script>
+(function(){
+  try{
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.documentElement.classList.add('motion-pending');
+    setTimeout(function(){
+      if(document.documentElement.getAttribute('data-motion-armed') === '1') return;
+      document.documentElement.classList.remove('motion-pending');
+      document.querySelectorAll('[data-motion], [data-motion-now]').forEach(function(node){
+        node.style.opacity = '';
+        node.style.transform = '';
+      });
+    }, 1800);
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 
@@ -26,7 +42,7 @@
 </div>
 
 <main class="projects-main">
-  <header class="projects-head">
+  <header class="projects-head" data-motion-now>
     <span class="section-label">Featured projects</span>
     <h1 class="projects-title">The work</h1>
     <p class="projects-count" id="projectsCount"></p>
@@ -59,9 +75,11 @@
   </div>
 </footer>
 
+<script src="vendor/anime.umd.min.js"></script>
+<script src="motion.js"></script>
 <script src="tags.js"></script>
 <script src="projects.js"></script>
-<script src="bg.js"></script>
+<script type="module" src="bg.js"></script>
 <script src="notice.js"></script>
 </body>
 </html>
